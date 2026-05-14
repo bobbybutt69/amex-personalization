@@ -1,0 +1,434 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>AMEX Membership Value Hub</title>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body { 
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                padding: 30px 20px;
+                min-height: 100vh;
+            }
+            
+            .header {
+                text-align: center;
+                color: white;
+                margin-bottom: 40px;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+                margin-bottom: 5px;
+                font-weight: 700;
+            }
+            
+            .header p {
+                font-size: 14px;
+                opacity: 0.9;
+            }
+            
+            .container { max-width: 1200px; margin: 0 auto; }
+            
+            .member-card {
+                background: white;
+                border-radius: 12px;
+                padding: 25px;
+                margin-bottom: 25px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                transition: transform 0.2s;
+            }
+            
+            .member-card:hover {
+                transform: translateY(-5px);
+            }
+            
+            .member-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                padding-bottom: 15px;
+                border-bottom: 2px solid #f0f0f0;
+            }
+            
+            .member-info h2 {
+                font-size: 20px;
+                color: #333;
+                margin-bottom: 5px;
+            }
+            
+            .member-details {
+                font-size: 13px;
+                color: #666;
+            }
+            
+            .member-tier {
+                text-align: right;
+            }
+            
+            .tier-badge {
+                display: inline-block;
+                padding: 8px 16px;
+                border-radius: 20px;
+                font-weight: 600;
+                font-size: 12px;
+                color: white;
+            }
+            
+            .spending-section {
+                margin: 20px 0;
+                padding: 15px;
+                background: #f9f9f9;
+                border-radius: 8px;
+            }
+            
+            .spending-title {
+                font-weight: 600;
+                color: #333;
+                margin-bottom: 10px;
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            
+            .category-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+            }
+            
+            .category-item {
+                padding: 10px;
+                background: white;
+                border-left: 4px solid #ddd;
+                border-radius: 4px;
+                font-size: 12px;
+            }
+            
+            .category-name {
+                font-weight: 600;
+                color: #333;
+            }
+            
+            .category-stats {
+                color: #666;
+                font-size: 11px;
+                margin-top: 5px;
+            }
+            
+            .offers-section {
+                margin: 20px 0;
+            }
+            
+            .offers-title {
+                font-weight: 600;
+                color: #333;
+                margin-bottom: 15px;
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            
+            .offer {
+                background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                padding: 15px;
+                margin-bottom: 10px;
+                border-radius: 8px;
+                border-left: 5px solid #667eea;
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .offer-badge {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: #667eea;
+                color: white;
+                padding: 4px 10px;
+                border-radius: 20px;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            
+            .offer-name {
+                font-weight: 600;
+                color: #333;
+                margin-bottom: 5px;
+                font-size: 14px;
+            }
+            
+            .offer-description {
+                font-size: 12px;
+                color: #666;
+                margin-bottom: 8px;
+            }
+            
+            .offer-reason {
+                font-size: 11px;
+                color: #999;
+                font-style: italic;
+            }
+            
+            .no-offers {
+                color: #999;
+                font-size: 13px;
+                text-align: center;
+                padding: 20px;
+                background: #f9f9f9;
+                border-radius: 8px;
+            }
+            
+            footer {
+                text-align: center;
+                color: white;
+                margin-top: 50px;
+                font-size: 12px;
+                opacity: 0.8;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>💳 AMEX Membership Value Hub</h1>
+            <p>Personalized rewards matched to your spending patterns</p>
+        </div>
+        
+        <div class="container">
+    
+        <div class="member-card">
+            <div class="member-header">
+                <div class="member-info">
+                    <h2>Sofia Rodriguez</h2>
+                    <div class="member-details">Toronto • Cobalt Card</div>
+                </div>
+                <div class="member-tier">
+                    <div class="tier-badge" style="background: #4A90E2;">Cobalt</div>
+                    <div style="color: #666; font-size: 12px; margin-top: 5px;">$8,500/year</div>
+                </div>
+            </div>
+            
+            <div class="spending-section">
+                <div class="spending-title">Your Spending Profile</div>
+                <div class="category-list">
+        
+                    <div class="category-item" style="border-left-color: #FF6B6B;">
+                        <div class="category-name" style="color: #FF6B6B;">Dining</div>
+                        <div class="category-stats">4x • $108</div>
+                    </div>
+            
+                    <div class="category-item" style="border-left-color: #95E1D3;">
+                        <div class="category-name" style="color: #95E1D3;">Grocery</div>
+                        <div class="category-stats">1x • $45</div>
+                    </div>
+            
+                </div>
+            </div>
+            
+            <div class="offers-section">
+                <div class="offers-title">Recommended Offers</div>
+        
+                <div class="offer" style="border-left-color: #FF6B6B;">
+                    <div class="offer-badge">#1</div>
+                    <div class="offer-name">5X Dining Rewards</div>
+                    <div class="offer-description">Earn 5X points when you treat yourself to dining</div>
+                    <div class="offer-reason">💡 You've spent 4x in Dining (avg $27)</div>
+                </div>
+                
+                <div class="offer" style="border-left-color: #95E1D3;">
+                    <div class="offer-badge">#2</div>
+                    <div class="offer-name">Grocery Smart</div>
+                    <div class="offer-description">2X points on groceries - save on essentials</div>
+                    <div class="offer-reason">💡 You've spent 1x in Grocery (avg $45)</div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-header">
+                <div class="member-info">
+                    <h2>James Chen</h2>
+                    <div class="member-details">Toronto • Gold Card</div>
+                </div>
+                <div class="member-tier">
+                    <div class="tier-badge" style="background: #C0C0C0;">Gold</div>
+                    <div style="color: #666; font-size: 12px; margin-top: 5px;">$15,200/year</div>
+                </div>
+            </div>
+            
+            <div class="spending-section">
+                <div class="spending-title">Your Spending Profile</div>
+                <div class="category-list">
+        
+                    <div class="category-item" style="border-left-color: #4ECDC4;">
+                        <div class="category-name" style="color: #4ECDC4;">Travel</div>
+                        <div class="category-stats">4x • $656</div>
+                    </div>
+            
+                </div>
+            </div>
+            
+            <div class="offers-section">
+                <div class="offers-title">Recommended Offers</div>
+        
+                <div class="offer" style="border-left-color: #4ECDC4;">
+                    <div class="offer-badge">#1</div>
+                    <div class="offer-name">Travel Like a VIP</div>
+                    <div class="offer-description">Double your rewards on flights and hotels - explore more</div>
+                    <div class="offer-reason">💡 You've spent 4x in Travel (avg $164) • VIP bonus</div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-header">
+                <div class="member-info">
+                    <h2>Emma Wilson</h2>
+                    <div class="member-details">Vancouver • Platinum Card</div>
+                </div>
+                <div class="member-tier">
+                    <div class="tier-badge" style="background: #FFD700;">Platinum</div>
+                    <div style="color: #666; font-size: 12px; margin-top: 5px;">$28,000/year</div>
+                </div>
+            </div>
+            
+            <div class="spending-section">
+                <div class="spending-title">Your Spending Profile</div>
+                <div class="category-list">
+        
+                    <div class="category-item" style="border-left-color: #45B7D1;">
+                        <div class="category-name" style="color: #45B7D1;">Fitness</div>
+                        <div class="category-stats">2x • $540</div>
+                    </div>
+            
+                    <div class="category-item" style="border-left-color: #95E1D3;">
+                        <div class="category-name" style="color: #95E1D3;">Grocery</div>
+                        <div class="category-stats">1x • $65</div>
+                    </div>
+            
+                    <div class="category-item" style="border-left-color: #F7DC6F;">
+                        <div class="category-name" style="color: #F7DC6F;">Retail</div>
+                        <div class="category-stats">1x • $120</div>
+                    </div>
+            
+                </div>
+            </div>
+            
+            <div class="offers-section">
+                <div class="offers-title">Recommended Offers</div>
+        
+                <div class="offer" style="border-left-color: #95E1D3;">
+                    <div class="offer-badge">#1</div>
+                    <div class="offer-name">Grocery Smart</div>
+                    <div class="offer-description">2X points on groceries - save on essentials</div>
+                    <div class="offer-reason">💡 You've spent 1x in Grocery (avg $65) • VIP bonus</div>
+                </div>
+                
+                <div class="offer" style="border-left-color: #F7DC6F;">
+                    <div class="offer-badge">#2</div>
+                    <div class="offer-name">Style & Fashion Pass</div>
+                    <div class="offer-description">Fashion-forward rewards - 2.5X points at top retailers</div>
+                    <div class="offer-reason">💡 You've spent 1x in Retail (avg $120) • VIP bonus</div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-header">
+                <div class="member-info">
+                    <h2>Marcus Thompson</h2>
+                    <div class="member-details">Toronto • Gold Card</div>
+                </div>
+                <div class="member-tier">
+                    <div class="tier-badge" style="background: #4A90E2;">Cobalt</div>
+                    <div style="color: #666; font-size: 12px; margin-top: 5px;">$12,000/year</div>
+                </div>
+            </div>
+            
+            <div class="spending-section">
+                <div class="spending-title">Your Spending Profile</div>
+                <div class="category-list">
+        
+                    <div class="category-item" style="border-left-color: #FFA07A;">
+                        <div class="category-name" style="color: #FFA07A;">Automotive</div>
+                        <div class="category-stats">3x • $238</div>
+                    </div>
+            
+                </div>
+            </div>
+            
+            <div class="offers-section">
+                <div class="offers-title">Recommended Offers</div>
+        
+                <div class="offer" style="border-left-color: #FFA07A;">
+                    <div class="offer-badge">#1</div>
+                    <div class="offer-name">Drive Smart Rewards</div>
+                    <div class="offer-description">4X points on gas and auto - every fill counts</div>
+                    <div class="offer-reason">💡 You've spent 3x in Automotive (avg $79)</div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-header">
+                <div class="member-info">
+                    <h2>Lisa Park</h2>
+                    <div class="member-details">Toronto • Cobalt Card</div>
+                </div>
+                <div class="member-tier">
+                    <div class="tier-badge" style="background: #4A90E2;">Cobalt</div>
+                    <div style="color: #666; font-size: 12px; margin-top: 5px;">$6,500/year</div>
+                </div>
+            </div>
+            
+            <div class="spending-section">
+                <div class="spending-title">Your Spending Profile</div>
+                <div class="category-list">
+        
+                    <div class="category-item" style="border-left-color: #98D8C8;">
+                        <div class="category-name" style="color: #98D8C8;">Entertainment</div>
+                        <div class="category-stats">2x • $370</div>
+                    </div>
+            
+                    <div class="category-item" style="border-left-color: #F7DC6F;">
+                        <div class="category-name" style="color: #F7DC6F;">Retail</div>
+                        <div class="category-stats">1x • $85</div>
+                    </div>
+            
+                </div>
+            </div>
+            
+            <div class="offers-section">
+                <div class="offers-title">Recommended Offers</div>
+        
+                <div class="offer" style="border-left-color: #98D8C8;">
+                    <div class="offer-badge">#1</div>
+                    <div class="offer-name">Entertainment Nights</div>
+                    <div class="offer-description">Experience more - 3X points on movies and events</div>
+                    <div class="offer-reason">💡 You've spent 2x in Entertainment (avg $185)</div>
+                </div>
+                
+                <div class="offer" style="border-left-color: #F7DC6F;">
+                    <div class="offer-badge">#2</div>
+                    <div class="offer-name">Style & Fashion Pass</div>
+                    <div class="offer-description">Fashion-forward rewards - 2.5X points at top retailers</div>
+                    <div class="offer-reason">💡 You've spent 1x in Retail (avg $85)</div>
+                </div>
+                
+            </div>
+        </div>
+        
+        </div>
+        
+        <footer>
+            AMEX Data System • Intelligent Personalization • 2024
+        </footer>
+    </body>
+    </html>
+    
